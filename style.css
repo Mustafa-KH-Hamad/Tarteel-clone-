@@ -267,3 +267,4 @@ select{font-size:1rem;padding:9px 10px}
 .play-round svg{fill:currentColor;stroke:none}
 .play-round.on{background:var(--accent);border-color:var(--accent)}
 @media (max-width:560px){.dock .round{width:40px;height:40px}.dock{gap:5px}.mic{padding:0 12px}.mic span{display:none}.pg-nav{bottom:calc(84px + env(safe-area-inset-bottom))}}
+.logo{width:46px;height:46px;border-radius:12px;background:#ffffff22;color:#f3dc9b}.logo svg{width:36px;height:36px;fill:none}

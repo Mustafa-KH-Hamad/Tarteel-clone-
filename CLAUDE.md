@@ -100,7 +100,7 @@ name, logo or look in the app (trademark); "Tarteel-clone-" is only the repo nam
 
 ## Conventions & gotchas
 - Bump cache-busting together on every front-end change: `?v=N` on style.css/app.js in index.html
-  and `CACHE = "tilawa-vN"` in sw.js (current: v20). Without it users get old JS with new HTML.
+  and `CACHE = "tilawa-vN"` in sw.js (current: v21). Without it users get old JS with new HTML.
 - Service worker is network-first and ignores cross-origin requests.
 - Tests are ad-hoc Playwright scripts (Chromium preinstalled) that mock `SpeechRecognition` and call
   `feed()`, `jumpTo()`, `applyServerResult()` etc. via `page.evaluate`; serve with
