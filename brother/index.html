@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بۆ براکەم ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Vazirmatn:wght@300;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#f5c96b;--rose:#ff7a93;--ink:#fff8ec}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:Vazirmatn,"Noto Naskh Arabic",sans-serif;color:var(--ink);
+  background:radial-gradient(ellipse at top,#2a1650 0%,#120a2a 55%,#05030f 100%);
+  overflow-x:hidden;text-align:center;line-height:1.9}
+canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+main{position:relative;z-index:1;max-width:760px;margin:auto;padding:0 18px 80px}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  opacity:0;transform:translateY(40px);transition:opacity 1.2s ease,transform 1.2s ease}
+section.show{opacity:1;transform:none}
+.heart{font-size:clamp(70px,18vw,130px);animation:beat 1.4s infinite;filter:drop-shadow(0 0 25px var(--rose))}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+h1{font-size:clamp(38px,9vw,72px);font-weight:800;margin:18px 0 6px;
+  background:linear-gradient(90deg,var(--gold),var(--rose),var(--gold));background-size:200%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200%}}
+.sub{font-size:clamp(17px,4.5vw,22px);opacity:.85;font-weight:300}
+.scroll{margin-top:40px;opacity:.6;animation:bob 2s infinite;font-size:14px}
+@keyframes bob{50%{transform:translateY(8px)}}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(245,201,107,.25);border-radius:28px;
+  padding:clamp(26px,6vw,48px);backdrop-filter:blur(8px);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.card h2{color:var(--gold);font-size:clamp(24px,6vw,34px);margin-bottom:14px}
+.card p{font-family:"Noto Naskh Arabic",serif;font-size:clamp(19px,4.8vw,24px)}
+.reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;width:100%;margin-top:22px}
+.r{background:rgba(255,122,147,.1);border:1px solid rgba(255,122,147,.3);border-radius:20px;padding:20px;
+  font-size:18px;transition:transform .3s}
+.r:hover{transform:translateY(-6px) rotate(-1deg)}
+.r b{display:block;font-size:34px}
+.big{font-size:clamp(40px,11vw,90px);font-weight:800;color:var(--gold);text-shadow:0 0 30px rgba(245,201,107,.5)}
+button{margin-top:28px;font:inherit;font-size:20px;font-weight:600;color:#1a0f2e;border:0;cursor:pointer;
+  padding:14px 34px;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--rose));
+  box-shadow:0 10px 30px rgba(255,122,147,.45);transition:transform .2s}
+button:active{transform:scale(.94)}
+#counter{margin-top:14px;font-size:17px;opacity:.8;min-height:1.9em}
+footer{opacity:.55;font-size:14px;padding:30px 0}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<main>
+  <section>
+    <div class="heart">❤️</div>
+    <h1>بۆ براکەی خۆشەویستم</h1>
+    <p class="sub">ئەم پەڕەیە تەنها بۆ تۆ دروستکراوە</p>
+    <p class="scroll">⬇ بڕۆ خوارەوە</p>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>برای ئازیزم 🤍</h2>
+      <p>تۆ تەنها برام نیت، تۆ هاوڕێی گیانی بەگیانیمی، پشت و پەنامی، و یەکێکی لە گەورەترین نیعمەتەکانی خودا لە ژیانمدا.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>بۆچی ئەوەندە خۆشم دەوێیت؟</h2>
+      <div class="reasons">
+        <div class="r"><b>🌟</b>چونکە دڵت پاکە وەک ئاوی کانی</div>
+        <div class="r"><b>🤝</b>چونکە هەمیشە لە پشتمی</div>
+        <div class="r"><b>😄</b>چونکە پێکەنینەکانت ماڵەکەمان ڕووناک دەکەنەوە</div>
+        <div class="r"><b>🏔️</b>چونکە وەک چیاکانی کوردستان بەهێزی</div>
+        <div class="r"><b>🕊️</b>چونکە یادەوەرییەکانی منداڵیمان گەنجینەی منن</div>
+        <div class="r"><b>💛</b>چونکە تۆ براکەی منی، و ئەمە بەسە</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>دوعام بۆت 🤲</h2>
+      <p>خودا هەمیشە دڵخۆش و تەندروستت بکات، ڕێگاکانت ڕووناک بکات، و هەموو خەونەکانت بهێنێتە دی. هەتا ماوم، لە پاڵتدام.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="sub">چەندە خۆشم دەوێیت؟</p>
+    <div class="big">بێ سنوور ∞</div>
+    <button id="love">کرتە بکە ❤️</button>
+    <div id="counter"></div>
+  </section>
+
+  <footer>بە هەموو خۆشەویستییەکەوە، لە براکەتەوە ❤️</footer>
+</main>
+
+<script>
+// starry sky + floating hearts
+const c=document.getElementById('sky'),x=c.getContext('2d');let W,H,stars=[],hearts=[];
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;
+  stars=Array.from({length:Math.min(160,W/6)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.3,p:Math.random()*6}))}
+size();addEventListener('resize',size);
+function addHeart(px,py,burst){hearts.push({x:px??Math.random()*W,y:py??H+20,s:burst?16+Math.random()*18:10+Math.random()*16,
+  vx:burst?(Math.random()-.5)*6:(Math.random()-.5)*.6,vy:burst?-(2+Math.random()*5):-(.6+Math.random()*1.2),a:1,
+  h:['#ff7a93','#ff4d6d','#f5c96b','#ffb3c1'][Math.random()*4|0]})}
+function drawHeart(h){x.save();x.globalAlpha=h.a;x.fillStyle=h.h;x.translate(h.x,h.y);x.scale(h.s/20,h.s/20);
+  x.beginPath();x.moveTo(0,6);x.bezierCurveTo(-10,-4,-10,-14,0,-8);x.bezierCurveTo(10,-14,10,-4,0,6);x.fill();x.restore()}
+let t=0;function loop(){t+=.02;x.clearRect(0,0,W,H);
+  for(const s of stars){x.globalAlpha=.4+.6*Math.abs(Math.sin(t+s.p));x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()}
+  if(Math.random()<.04)addHeart();
+  hearts=hearts.filter(h=>h.a>0&&h.y>-40);
+  for(const h of hearts){h.x+=h.vx;h.y+=h.vy;if(h.vy>-1&&h.s>20)h.vy+=0;if(h.y<H*.25)h.a-=.008;drawHeart(h)}
+  requestAnimationFrame(loop)}
+loop();
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('show')),{threshold:.25});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+// love button
+const msgs=['خۆشم دەوێیت ❤️','زۆر زۆر خۆشم دەوێیت 💕','لە هەموو دنیا زیاتر 🌍','هەتا ئەستێرەکان ✨','بێ کۆتایی ∞'];
+let n=0;const toArabicDigits=v=>String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+document.getElementById('love').onclick=e=>{n++;
+  for(let i=0;i<25;i++)addHeart(e.clientX,e.clientY,true);
+  document.getElementById('counter').textContent=msgs[Math.min(n-1,msgs.length-1)]+' — '+toArabicDigits(n)};
+</script>
+</body>
+</html>
