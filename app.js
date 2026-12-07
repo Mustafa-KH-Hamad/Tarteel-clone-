@@ -339,7 +339,7 @@ function nextItem(it) {
   if (playRanges) {
     if (next <= playRanges[it.ri][1]) return firstItem(next, it.round, it.ri);
     if (it.ri + 1 < playRanges.length) return firstItem(playRanges[it.ri + 1][0], it.round, it.ri + 1);
-    return $("loopSel").value === "1" ? firstItem(playRanges[0][0], it.round + 1, 0) : null;
+    return firstItem(playRanges[0][0], it.round + 1, 0);       // homework (new and review) always loops forever
   }
   if (reachedStop(it.g, next)) return $("loopSel").value === "1" ? firstItem(unitStart(it.g), it.round + 1) : null;
   return firstItem(next, it.round);
@@ -393,7 +393,7 @@ function showPlaying(it) {
   const reps = repeatCount();
   $("playInfo").textContent = (it.bism ? "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ" : `▶ ${QURAN[ay.s].t} ${ay.s + 1}:${ay.a + 1}`)
     + (reps === Infinity ? " · repeating this ayah ∞" : reps > 1 && !it.bism ? ` · ${reps - it.rep + 1}/${reps}` : "")
-    + ($("loopSel").value === "1" ? ` · loop round ${it.round}` : "") + (playRanges ? " · " + playLabelExtra : "");
+    + ($("loopSel").value === "1" || playRanges ? ` · loop round ${it.round} ∞` : "") + (playRanges ? " · " + playLabelExtra : "");
   const el = words[ay.w0].el; if (el) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
 function startPlaying(fromG, ranges = null, ri = 0) {

@@ -57,7 +57,7 @@ name, logo or look in the app (trademark); "Tarteel-clone-" is only the repo nam
 ## v22: Homework tab (weekly hifz plan)
 - User's centre: 5 juz/year memorized backwards in blocks (26–30, then 21–25, then 16–20…), one rub' per week (8 weeks/juz) + muraja'a.
 - `plan` in localStorage: weeks[{nw:[seg], rev:[seg]}], seg = juz / quarters a..b of juz j / surahs a..b. Preset = their Juz 17 sheet; blank 8-week generator.
-- Listen plays the segments in order via `playRanges` in nextItem (loop/repeat still apply); Recite jumps to the start.
+- Listen plays the segments in order via `playRanges` in nextItem (always loops forever, new and review; repeat-ayah still applies); Recite jumps to the start.
 
 ## Harakat & tajweed check (beta) — how it works
 - Google's engine returns words without harakat, so it can't check them.
@@ -105,7 +105,7 @@ name, logo or look in the app (trademark); "Tarteel-clone-" is only the repo nam
 
 ## Conventions & gotchas
 - Bump cache-busting together on every front-end change: `?v=N` on style.css/app.js in index.html
-  and `CACHE = "tilawa-vN"` in sw.js (current: v22). Without it users get old JS with new HTML.
+  and `CACHE = "tilawa-vN"` in sw.js (current: v23). Without it users get old JS with new HTML.
 - Service worker is network-first and ignores cross-origin requests.
 - Tests are ad-hoc Playwright scripts (Chromium preinstalled) that mock `SpeechRecognition` and call
   `feed()`, `jumpTo()`, `applyServerResult()` etc. via `page.evaluate`; serve with
