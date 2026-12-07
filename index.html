@@ -12,13 +12,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 <header class="top">
   <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 14c-5-4-12-5-18-4v24c6-1 13 0 18 4 5-4 12-5 18-4V10c-6-1-13 0-18 4z" fill="#fff" fill-opacity=".14" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 14v24" stroke="currentColor" stroke-width="2.6"/><path d="M10 39l14 6 14-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M24 2l1.6 3.4L29 7l-3.4 1.6L24 12l-1.6-3.4L19 7l3.4-1.6z" fill="currentColor" stroke="none"/></svg></span><span><span data-t="appName">Tilawa</span><small data-t="appSub">Checker</small></span></div>
   <nav class="tabs" aria-label="Sections">
     <button data-view="recite" class="active" data-t="tabQuran">Quran</button>
+    <button data-view="plan" data-t="tabPlan">Homework</button>
     <button data-view="history" data-t="tabHistory">History</button>
     <button data-view="settings" data-t="tabSettings">Settings</button>
   </nav>
@@ -123,6 +124,36 @@
     </div>
   </section>
 
+  <!-- WEEKLY HOMEWORK PLAN -->
+  <section id="view-plan" class="view">
+    <div class="panel">
+      <h3 data-t="planTitle">Weekly memorization plan</h3>
+      <p class="muted" data-t="planIntro">Make a weekly homework plan like your hifz centre's sheet: one new quarter (rub') each week plus review. Press Listen to hear that week's homework.</p>
+      <div id="planEmpty">
+        <button id="mkPreset" class="btn" data-t="mkPreset">Juz 17 schedule (from the centre sheet)</button>
+      </div>
+      <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">
+        <button id="mkBlank" class="btn-ghost" data-t="mkBlank">Blank 8-week plan for juz</button><select id="newJuz" style="width:auto;margin-top:10px"></select>
+      </div>
+    </div>
+    <div id="planBox" style="display:none">
+      <div class="panel"><h3 id="planName"></h3><div id="planWeeks"></div>
+        <button id="addWeekBtn" class="btn-ghost" data-t="addWeekBtn">+ Week</button>
+              </div>
+      <div class="panel add-seg">
+        <h3 data-t="addTitle">Add to the plan</h3>
+        <select id="addWeek"></select>
+        <select id="addKind"><option value="nw" data-t="pNew">New (hifz)</option><option value="rev" data-t="pReview">Review (muraja'a)</option></select>
+        <select id="addType"><option value="juz" data-t="tJuz">Whole juz</option><option value="q" data-t="tQ">Quarters of a juz</option><option value="s" data-t="tS">Surah(s)</option></select>
+        <label id="addJuzL"><span data-t="juz">Juz</span> <select id="addJuz"></select></label>
+        <label id="addQL"><span data-t="from">from</span> <select id="addQ1"></select> <span data-t="to">to</span> <select id="addQ2"></select></label>
+        <label id="addSL"><span data-t="from">from</span> <select id="addS1"></select> <span data-t="to">to</span> <select id="addS2"></select></label>
+        <button id="addSeg" class="btn" data-t="addBtn">Add</button>
+        <div><button id="delPlan" class="btn-ghost" data-t="delPlan">Delete plan</button></div>
+      </div>
+    </div>
+  </section>
+
   <!-- HISTORY -->
   <section id="view-history" class="view">
     <div class="panel"><div class="stats" id="totals"></div></div>
@@ -205,6 +236,6 @@
   </div>
 </div>
 
-<script src="app.js?v=21"></script>
+<script src="app.js?v=22"></script>
 </body>
 </html>

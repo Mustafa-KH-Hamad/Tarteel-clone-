@@ -52,7 +52,12 @@ const settings = Object.assign({ trans: false, sound: true, vibrate: true, revea
 /* ---------- Languages (English / Arabic / Kurdish Sorani) ---------- */
 const I18N = {
   en: {},
-  ar: { appName: "تلاوة", appSub: "المصحح", tabQuran: "المصحف", tabHistory: "السجل", tabSettings: "الإعدادات",
+  ar: { tabPlan: "الواجب", planTitle: "خطة الحفظ الأسبوعية", pWeek: "الأسبوع", pThisWeek: "هذا الأسبوع", pSetCur: "اجعله الأسبوع الحالي",
+    pNew: "الحفظ الجديد", pReview: "المراجعة", pRecite: "تسميع", pQuarter: "الربع", pReplace: "استبدال / حذف الخطة الحالية؟",
+    planIntro: "أنشئ خطة واجبات أسبوعية مثل جدول مركز التحفيظ: ربع جديد كل أسبوع مع المراجعة. اضغط استماع لسماع واجب الأسبوع.",
+    mkPreset: "جدول الجزء ١٧ (من ورقة المركز)", mkBlank: "خطة ٨ أسابيع فارغة للجزء", addTitle: "إضافة إلى الخطة", addBtn: "إضافة",
+    addWeekBtn: "+ أسبوع", delPlan: "حذف الخطة", tJuz: "جزء كامل", tQ: "أرباع من جزء", tS: "سورة / سور", from: "من", to: "إلى",
+    appName: "تلاوة", appSub: "المصحح", tabQuran: "المصحف", tabHistory: "السجل", tabSettings: "الإعدادات",
     translation: "الترجمة", tafsir: "التفسير", controls: "أدوات التلاوة والاستماع", listen: "استماع", pause: "إيقاف مؤقت",
     reciter: "القارئ", volume: "مستوى الصوت", repeatAyah: "تكرار الآية", speed: "السرعة", stopAt: "التوقف عند نهاية",
     uAyah: "الآية", uPage: "الصفحة", uQuarter: "الربع", uHizb: "الحزب", uSurah: "السورة", uJuz: "الجزء", uNone: "بدون توقف",
@@ -65,7 +70,12 @@ const I18N = {
     engine: "محرك التعرف على الصوت", theme: "المظهر", auto: "تلقائي", light: "فاتح", dark: "داكن",
     ready: "اختر سورة واضغط على الميكروفون للبدء.", loadingTafsir: "جارٍ تحميل التفسير…", tafsirFail: "تعذّر تحميل التفسير. تحقق من الاتصال بالإنترنت.",
     noTafsir: "لا يوجد تفسير لهذه الآية في هذا الكتاب.", loading: "جارٍ التحميل…" },
-  ckb: { appName: "تیلاوە", appSub: "ڕاستکەرەوە", tabQuran: "قورئان", tabHistory: "مێژوو", tabSettings: "ڕێکخستنەکان",
+  ckb: { tabPlan: "ئەرک", planTitle: "پلانی هەفتانەی لەبەرکردن", pWeek: "هەفتە", pThisWeek: "ئەم هەفتەیە", pSetCur: "بیکە بە ئەم هەفتەیە",
+    pNew: "لەبەرکردنی نوێ", pReview: "پێداچوونەوە", pRecite: "خوێندنەوە", pQuarter: "چارەک", pReplace: "پلانی ئێستا بگۆڕدرێت / بسڕدرێتەوە؟",
+    planIntro: "پلانێکی ئەرکی هەفتانە دروست بکە وەک خشتەی سەنتەرەکەت: هەر هەفتە چارەکێکی نوێ لەگەڵ پێداچوونەوە. گوێگرتن دابگرە بۆ بیستنی ئەرکی هەفتە.",
+    mkPreset: "خشتەی جوزئی ١٧ (لە پەڕەی سەنتەر)", mkBlank: "پلانی ٨ هەفتەیی بەتاڵ بۆ جوزئی", addTitle: "زیادکردن بۆ پلان", addBtn: "زیادکردن",
+    addWeekBtn: "+ هەفتە", delPlan: "سڕینەوەی پلان", tJuz: "جوزئی تەواو", tQ: "چارەکەکانی جوزئێک", tS: "سورەت", from: "لە", to: "بۆ",
+    appName: "تیلاوە", appSub: "ڕاستکەرەوە", tabQuran: "قورئان", tabHistory: "مێژوو", tabSettings: "ڕێکخستنەکان",
     translation: "وەرگێڕان", tafsir: "تەفسیر", controls: "کۆنترۆڵی خوێندنەوە و گوێگرتن", listen: "گوێگرتن", pause: "وەستان",
     reciter: "قورئانخوێن", volume: "بەرزی دەنگ", repeatAyah: "دووبارەکردنەوەی ئایەت", speed: "خێرایی", stopAt: "وەستان لە کۆتایی",
     uAyah: "ئایەت", uPage: "لاپەڕە", uQuarter: "چارەک", uHizb: "حیزب", uSurah: "سوورەت", uJuz: "جوزء", uNone: "بێ وەستان",
@@ -82,6 +92,8 @@ const I18N = {
 const EN = {};
 document.querySelectorAll("[data-t]").forEach(el => EN[el.dataset.t] = el.textContent);
 Object.assign(EN, { pause: "Pause", stop: "Stop", ready: "Choose a surah and press the microphone to begin.", loadingTafsir: "Loading tafsir…",
+  pWeek: "Week", pThisWeek: "This week", pSetCur: "Make this week", pNew: "New (hifz)", pReview: "Review (muraja'a)",
+  pRecite: "Recite", pQuarter: "quarter", pReplace: "Replace / delete the current plan?",
   tafsirFail: "Could not load the tafsir. Check your internet connection.", noTafsir: "This tafsir has no entry for this ayah.", loading: "Loading…" });
 I18N.en = EN;
 const T = k => (I18N[settings.lang] || EN)[k] || EN[k] || k;
@@ -317,11 +329,18 @@ const repeatCount = () => $("repeatSel").value === "inf" ? Infinity : +$("repeat
 const needsBasmala = g => { const ay = ayahs[g]; return ay.a === 0 && ay.s !== 0 && ay.s !== 8; };
 
 // The playlist, one item at a time: { g: ayah, bism: basmala before it?, rep: plays left, round: loop round }
-const firstItem = (g, round = 1) => ({ g, bism: needsBasmala(g), rep: repeatCount(), round });
+// playRanges: when set (homework), play these [from, to] ayah ranges one after another.
+let playRanges = null, playRi = 0, playLabelExtra = "";
+const firstItem = (g, round = 1, ri = 0) => ({ g, bism: needsBasmala(g), rep: repeatCount(), round, ri });
 function nextItem(it) {
   if (it.bism) return { ...it, bism: false };
   if (it.rep > 1) return { ...it, rep: it.rep - 1 };
   const next = it.g + 1;
+  if (playRanges) {
+    if (next <= playRanges[it.ri][1]) return firstItem(next, it.round, it.ri);
+    if (it.ri + 1 < playRanges.length) return firstItem(playRanges[it.ri + 1][0], it.round, it.ri + 1);
+    return $("loopSel").value === "1" ? firstItem(playRanges[0][0], it.round + 1, 0) : null;
+  }
   if (reachedStop(it.g, next)) return $("loopSel").value === "1" ? firstItem(unitStart(it.g), it.round + 1) : null;
   return firstItem(next, it.round);
 }
@@ -367,17 +386,18 @@ async function schedule(it, token) {
   setTimeout(() => { if (token === playToken) schedule(nx, token); }, startsIn);   // queue it once this one starts
 }
 function showPlaying(it) {
-  const g = it.g, ay = ayahs[g];
+  const g = it.g, ay = ayahs[g]; playRi = it.ri || 0;
   showPage(pageOfAyah[g]); setPlayG(g);
   if (+$("surah").value !== ay.s) { $("surah").value = ay.s; fillAyahSelect(); }
   $("fromAyah").value = ay.a; syncGoto(g);
   const reps = repeatCount();
   $("playInfo").textContent = (it.bism ? "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ" : `▶ ${QURAN[ay.s].t} ${ay.s + 1}:${ay.a + 1}`)
     + (reps === Infinity ? " · repeating this ayah ∞" : reps > 1 && !it.bism ? ` · ${reps - it.rep + 1}/${reps}` : "")
-    + ($("loopSel").value === "1" ? ` · loop round ${it.round}` : "");
+    + ($("loopSel").value === "1" ? ` · loop round ${it.round}` : "") + (playRanges ? " · " + playLabelExtra : "");
   const el = words[ay.w0].el; if (el) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
-function startPlaying(fromG) {
+function startPlaying(fromG, ranges = null, ri = 0) {
+  playRanges = ranges; playRi = ri;
   stopListening();                       // don't let the microphone hear the recitation
   if (!actx) { actx = new (window.AudioContext || window.webkitAudioContext)(); gainNode = actx.createGain(); gainNode.gain.value = settings.vol / 100; gainNode.connect(actx.destination); }
   actx.resume();
@@ -387,7 +407,7 @@ function startPlaying(fromG) {
   for (const b of [$("playBtn"), $("dockPlay")]) b.querySelector("svg").innerHTML = '<path d="M7 4h4v16H7zM13 4h4v16h-4z"/>';
   $("dockPlay").classList.add("on");
   $("playInfo").textContent = "Loading…";
-  schedule(firstItem(g), token);
+  schedule(firstItem(g, 1, ri), token);
 }
 function stopPlaying() {
   if (!playing && playG < 0) return;
@@ -401,7 +421,7 @@ function stopPlaying() {
   $("playInfo").textContent = "";
   if (g >= 0 && ayahs[g]) setStart(ayahs[g].w0);     // reciting continues from where the audio stopped
 }
-function restartPlaying() { if (playing) { const g = playG >= 0 ? playG : undefined; stopPlaying(); startPlaying(g); } }
+function restartPlaying() { if (playing) { const g = playG >= 0 ? playG : undefined; const r = playRanges, ri = playRi; stopPlaying(); startPlaying(g, r, ri); } }
 
 /* ---------- Session state ---------- */
 let ptr = 0, startPtr = 0, stats, mistakes, freeHeard = 0, pending = [], touched = new Set();
@@ -1068,6 +1088,7 @@ function bind() {
     document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("active", x === b));
     document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + b.dataset.view));
     if (b.dataset.view === "history") renderHistory();
+    if (b.dataset.view === "plan") renderPlan();
   });
   $("surah").onchange = () => { fillAyahSelect(); jumpTo(+$("surah").value, 0); };
   $("fromAyah").onchange = () => jumpTo(+$("surah").value, +$("fromAyah").value);
@@ -1079,7 +1100,7 @@ function bind() {
   $("reciterSel").onchange = e => { settings.reciter = e.target.value; saveSettings(); restartPlaying(); };
   $("speedSel").onchange = restartPlaying;
   $("ctrlBtn").onclick = () => $("listenBar").scrollIntoView({ behavior: "smooth", block: "center" });
-  $("playBtn").onclick = $("dockPlay").onclick = () => playing ? stopPlaying() : startPlaying();
+  $("playBtn").onclick = $("dockPlay").onclick = () => playing ? stopPlaying() : startPlaying(undefined, null);
   $("mistakeList").onclick = e => { const b = e.target.closest(".mitem"); if (b) revealWord(+b.dataset.i); };
   $("book").onclick = e => { const i = e.target.dataset && e.target.dataset.i; if (i != null) { stopListening(); setStart(+i); } };
   $("pgNext").onclick = () => turn(1);
@@ -1128,6 +1149,89 @@ function bind() {
   $("optEngine").onchange = e => { stopListening(); settings.engine = e.target.value; saveSettings(); };
 }
 
+/* ---------- Weekly homework plan (hifz centre: one new quarter a week + review) ----------
+   Segment: {t:"juz", j} | {t:"q", j, a, b} (quarters a..b of juz j) | {t:"s", a, b} (surahs a..b, 1-based) */
+function segRange(sg) {
+  if (sg.t === "juz") return [META.juz[sg.j - 1] - 1, META.juz[sg.j] - 2];
+  if (sg.t === "q") { const q0 = (sg.j - 1) * 8 + sg.a - 1, q1 = (sg.j - 1) * 8 + sg.b - 1; return [META.hizbQ[q0] - 1, META.hizbQ[q1 + 1] - 2]; }
+  return [ayahIndex(sg.a - 1, 0), ayahIndex(sg.b - 1, QURAN[sg.b - 1].v.length - 1)];
+}
+const firstWords = g => words.slice(ayahs[g].w0, ayahs[g].w0 + 3).map(w => w.text).join(" ");
+function segLabel(sg) {
+  if (sg.t === "juz") return `${T("juz")} ${sg.j}`;
+  if (sg.t === "q") return `${T("juz")} ${sg.j} · ${T("pQuarter")} ${sg.a}${sg.b > sg.a ? "–" + sg.b : ""} <bdi class="ar">${firstWords(segRange(sg)[0])}…</bdi>`;
+  const n = i => `${QURAN[i - 1].t}`;
+  return `${T("surah")} ${n(sg.a)}${sg.b > sg.a ? " – " + n(sg.b) : ""}`;
+}
+// The sheet from the user's centre: Juz 17, 8 weeks, review of juz 16 and 24–26.
+function centrePreset17() {
+  const S = (a, b = a) => ({ t: "s", a, b }), Q = (a, b = a) => ({ t: "q", j: 17, a, b });
+  const rev = [[{ t: "juz", j: 16 }], [S(39), Q(1)], [S(40, 41), Q(2)], [S(42, 43), Q(3)], [S(44, 46), Q(4)], [Q(1, 5)], [S(48, 50), Q(6)], [{ t: "juz", j: 17 }]];
+  return { name: "Juz 17 (centre sheet)", week: 0, weeks: rev.map((r, i) => ({ nw: [Q(i + 1)], rev: r })) };
+}
+const blankPlan = j => ({ name: `Juz ${j}`, week: 0, weeks: Array.from({ length: 8 }, (_, i) => ({ nw: [{ t: "q", j, a: i + 1, b: i + 1 }], rev: i === 7 ? [{ t: "juz", j }] : [] })) });
+let plan = store.get("plan", null);
+const savePlan = () => { store.set("plan", plan); renderPlan(); };
+function playSegs(segs, label) {
+  if (!segs.length) return;
+  const r = segs.map(segRange); playLabelExtra = label;
+  stopPlaying(); startPlaying(r[0][0], r, 0);
+  document.querySelector('.tabs button[data-view="recite"]').click();
+}
+function renderPlan() {
+  if (!QURAN) return;
+  $("planEmpty").style.display = plan ? "none" : "";
+  $("planBox").style.display = plan ? "" : "none";
+  if (!plan) return;
+  $("planName").textContent = plan.name;
+  $("addWeek").innerHTML = plan.weeks.map((_, i) => `<option value="${i}">${T("pWeek")} ${i + 1}</option>`).join("");
+  $("addWeek").value = plan.week;
+  const chips = (segs, wi, kind) => segs.map((sg, si) => `<span class="chip">${segLabel(sg)} <button class="x" data-del="${wi},${kind},${si}" title="Remove">×</button></span>`).join("") || `<span class="muted">—</span>`;
+  $("planWeeks").innerHTML = plan.weeks.map((w, i) => `
+    <div class="wk${i === plan.week ? " cur" : ""}">
+      <div class="wk-h"><b>${T("pWeek")} ${i + 1}</b>${i === plan.week ? ` <span class="badge">${T("pThisWeek")}</span>` : `<button class="btn-ghost sm" data-cur="${i}">${T("pSetCur")}</button>`}</div>
+      <div class="wk-r"><span class="lbl">${T("pNew")}</span><div>${chips(w.nw, i, "nw")}</div>
+        <button class="btn sm" data-play="${i},nw">▶ ${T("listen")}</button><button class="btn-ghost sm" data-go="${i},nw">${T("pRecite")}</button></div>
+      <div class="wk-r"><span class="lbl">${T("pReview")}</span><div>${chips(w.rev, i, "rev")}</div>
+        <button class="btn sm" data-play="${i},rev">▶ ${T("listen")}</button><button class="btn-ghost sm" data-go="${i},rev">${T("pRecite")}</button></div>
+    </div>`).join("");
+  $("planWeeks").querySelector(".wk.cur")?.scrollIntoView({ block: "nearest" });
+}
+function bindPlan() {
+  const juzOpts = Array.from({ length: 30 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("");
+  $("newJuz").innerHTML = juzOpts; $("newJuz").value = 17;
+  $("addJuz").innerHTML = juzOpts;
+  const sOpts = QURAN.map((s, i) => `<option value="${i + 1}">${i + 1}. ${s.t}</option>`).join("");
+  $("addS1").innerHTML = $("addS2").innerHTML = sOpts;
+  const qOpts = Array.from({ length: 8 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("");
+  $("addQ1").innerHTML = $("addQ2").innerHTML = qOpts;
+  const syncType = () => { const t = $("addType").value;
+    $("addJuzL").style.display = t === "s" ? "none" : ""; $("addQL").style.display = t === "q" ? "" : "none"; $("addSL").style.display = t === "s" ? "" : "none"; };
+  $("addType").onchange = syncType; syncType();
+  $("mkPreset").onclick = () => { if (!plan || confirm(T("pReplace"))) { plan = centrePreset17(); savePlan(); } };
+  $("mkBlank").onclick = () => { if (!plan || confirm(T("pReplace"))) { plan = blankPlan(+$("newJuz").value); savePlan(); } };
+  $("delPlan").onclick = () => { if (confirm(T("pReplace"))) { plan = null; savePlan(); } };
+  $("addWeekBtn").onclick = () => { plan.weeks.push({ nw: [], rev: [] }); savePlan(); };
+  $("addSeg").onclick = () => {
+    const t = $("addType").value, j = +$("addJuz").value; let sg;
+    if (t === "juz") sg = { t, j };
+    else if (t === "q") { const a = +$("addQ1").value, b = +$("addQ2").value; sg = { t, j, a: Math.min(a, b), b: Math.max(a, b) }; }
+    else { const a = +$("addS1").value, b = +$("addS2").value; sg = { t, a: Math.min(a, b), b: Math.max(a, b) }; }
+    plan.weeks[+$("addWeek").value][$("addKind").value].push(sg); savePlan();
+  };
+  $("planWeeks").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.cur) { plan.week = +b.dataset.cur; savePlan(); return; }
+    if (b.dataset.del) { const [w, k, si] = b.dataset.del.split(","); plan.weeks[w][k].splice(+si, 1); savePlan(); return; }
+    const [w, k] = (b.dataset.play || b.dataset.go).split(","), segs = plan.weeks[w][k];
+    if (!segs.length) return;
+    const label = `${T("pWeek")} ${+w + 1} · ${T(k === "nw" ? "pNew" : "pReview")}`;
+    if (b.dataset.play) playSegs(segs, label);
+    else { document.querySelector('.tabs button[data-view="recite"]').click(); jumpToAyah(segRange(segs[0])[0]); msg(`${label} — ${T("ready")}`); }
+  };
+  renderPlan();
+}
+
 async function init() {
   bind(); applySettings(); resetStats();
   msg("Loading the Quran…");
@@ -1138,7 +1242,7 @@ async function init() {
   const last = store.get("last", 0);
   $("surah").value = words[typeof last === "number" ? last : 0].s; fillAyahSelect();
   setStart(typeof last === "number" ? last : 0);
-  renderHistory();
+  renderHistory(); bindPlan();
   if (useLocal()) msg("This browser will use the on-device Quran speech model (downloads about 100 MB the first time). Press the microphone to begin.");
   else msg(T("ready"));
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
