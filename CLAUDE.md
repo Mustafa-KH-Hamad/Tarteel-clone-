@@ -59,6 +59,11 @@ name, logo or look in the app (trademark); "Tarteel-clone-" is only the repo nam
 - `plan` in localStorage: weeks[{nw:[seg], rev:[seg]}], seg = juz / quarters a..b of juz j / surahs a..b. Preset = their Juz 17 sheet; blank 8-week generator.
 - Listen plays the segments in order via `playRanges` in nextItem (always loops forever, new and review; repeat-ayah still applies); Recite jumps to the start.
 
+## v24: Prayer + Azkar tabs (extras.js, loaded after app.js)
+- Prayer times computed on-device (praytimes-style astronomy), 14 methods, default by country; city list (Kurdistan/Iraq first) or GPS; tz via Intl; per-prayer ± minute adjust; Hanafi Asr; high-latitude angle/60-night fallback. Checked: London matches published sunrise/sunset.
+- Qibla bearing + DeviceOrientation compass (iOS permission on button).
+- Azkar from Hisn al-Muslim (morning/evening/after prayer/sleep/waking/daily), Quran items pulled from quran.json, tap counters saved per day in localStorage.
+
 ## Harakat & tajweed check (beta) — how it works
 - Google's engine returns words without harakat, so it can't check them.
 - A Quran-trained Whisper "auto-corrects" to the true text, so it also can't catch harakat
@@ -105,7 +110,7 @@ name, logo or look in the app (trademark); "Tarteel-clone-" is only the repo nam
 
 ## Conventions & gotchas
 - Bump cache-busting together on every front-end change: `?v=N` on style.css/app.js in index.html
-  and `CACHE = "tilawa-vN"` in sw.js (current: v23). Without it users get old JS with new HTML.
+  and `CACHE = "tilawa-vN"` in sw.js (current: v24). Without it users get old JS with new HTML.
 - Service worker is network-first and ignores cross-origin requests.
 - Tests are ad-hoc Playwright scripts (Chromium preinstalled) that mock `SpeechRecognition` and call
   `feed()`, `jumpTo()`, `applyServerResult()` etc. via `page.evaluate`; serve with

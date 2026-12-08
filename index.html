@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
 <header class="top">
@@ -20,6 +20,8 @@
   <nav class="tabs" aria-label="Sections">
     <button data-view="recite" class="active" data-t="tabQuran">Quran</button>
     <button data-view="plan" data-t="tabPlan">Homework</button>
+    <button data-view="prayer" data-t="tabPrayer">Prayer</button>
+    <button data-view="azkar" data-t="tabAzkar">Azkar</button>
     <button data-view="history" data-t="tabHistory">History</button>
     <button data-view="settings" data-t="tabSettings">Settings</button>
   </nav>
@@ -154,6 +156,59 @@
     </div>
   </section>
 
+  <!-- PRAYER TIMES + QIBLA -->
+  <section id="view-prayer" class="view">
+    <div class="panel" id="prayNoLoc">
+      <h3 data-t="pickCity">Choose your city</h3>
+      <button id="prayGps" class="btn" data-t="useGps">📍 Use my location</button>
+      <select id="prayCitySel" style="margin-top:10px"></select>
+    </div>
+    <div id="prayBox" style="display:none">
+      <div class="panel">
+        <div class="pray-head"><h3 data-t="prayTitle">Prayer times</h3><button id="prayChange" class="btn-ghost sm" data-t="change">Change city</button></div>
+        <div class="muted" id="prayCity"></div>
+        <div class="muted" id="prayDate"></div>
+        <div class="pray-next" id="prayNext"></div>
+        <div id="prayList" class="pray-list"></div>
+        <p class="muted small" data-t="pAdjNote">You can adjust each time by minutes (− / +) to match your mosque.</p>
+        <div class="pray-opts">
+          <label><span data-t="pMethod">Calculation method</span><select id="prayMethod"></select></label>
+          <label><span data-t="pAsr">Asr</span><select id="prayAsr"><option value="0" data-t="asrStd">Standard (Shafi'i, Maliki, Hanbali)</option><option value="1" data-t="asrHan">Hanafi</option></select></label>
+          <label><span data-t="pClock">Clock</span><select id="pray12"><option value="0">24h</option><option value="1">12h</option></select></label>
+        </div>
+      </div>
+      <div class="panel qibla">
+        <h3 data-t="qiblaTitle">Qibla direction</h3>
+        <div class="compass">
+          <div class="rose" id="qiblaRose"><b class="n">N</b><b class="e">E</b><b class="s">S</b><b class="w">W</b></div>
+          <div class="needle" id="qiblaNeedle"><span>🕋</span></div>
+          <div class="qok" id="qiblaOk">✓</div>
+        </div>
+        <div class="qdeg" id="qiblaDeg"></div>
+        <button id="qiblaStart" class="btn" data-t="qStart">🧭 Start compass</button>
+        <p class="muted small" id="qiblaHint"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AZKAR -->
+  <section id="view-azkar" class="view">
+    <div class="panel">
+      <h3 data-t="azTitle">Azkar</h3>
+      <div class="az-tabs" id="azTabs">
+        <button data-cat="morning" data-t="azMorning">Morning</button>
+        <button data-cat="evening" data-t="azEvening">Evening</button>
+        <button data-cat="prayer" data-t="azPrayer">After prayer</button>
+        <button data-cat="sleep" data-t="azSleep">Sleep</button>
+        <button data-cat="wake" data-t="azWake">Waking up</button>
+        <button data-cat="misc" data-t="azMisc">Daily duas</button>
+      </div>
+      <p class="muted small" data-t="azNote">Tap a zikr to count it. Your progress is saved for today.</p>
+      <div class="az-prog"><div class="az-bar"><i id="azBar"></i></div><b id="azProg"></b><button id="azReset" class="btn-ghost sm" data-t="azResetBtn">Reset</button></div>
+    </div>
+    <div id="azList"></div>
+  </section>
+
   <!-- HISTORY -->
   <section id="view-history" class="view">
     <div class="panel"><div class="stats" id="totals"></div></div>
@@ -236,6 +291,7 @@
   </div>
 </div>
 
-<script src="app.js?v=23"></script>
+<script src="app.js?v=24"></script>
+<script src="extras.js?v=24"></script>
 </body>
 </html>
